@@ -1,24 +1,74 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:reptrack/core/router/app_routes.dart';
 import 'package:reptrack/core/theme/app_spacing.dart';
 import 'package:reptrack/core/theme/theme_extensions.dart';
-import 'package:reptrack/core/widgets/reptrack_elevated_button.dart';
+import 'package:reptrack/core/widgets/widgets.dart';
+import 'package:reptrack/features/main/profile_and_settings/presentation/provider/profile_provider.dart';
 
-class TimerAndGoalsScreen extends StatefulWidget {
+class TimerAndGoalsScreen extends ConsumerStatefulWidget {
   const new({super.key});
 
   @override
-  State<TimerAndGoalsScreen> createState() => TimerAndGoalsScreenState();
+  ConsumerState<TimerAndGoalsScreen> createState() =>
+      TimerAndGoalsScreenState();
 }
 
-class TimerAndGoalsScreenState extends State<TimerAndGoalsScreen> {
+class TimerAndGoalsScreenState extends ConsumerState<TimerAndGoalsScreen> {
   // Default Rest Timer State
   int _selectedRestIndex = 1; // Default to 90s
   final List<int> _restOptions = [60, 90, 120, 180];
+  bool _isCustomSelected = false; // by default custom is not selected
 
   // Weekly Goal State
   int _selectedDays = 5; // Default to 5 days
+
+  final TextEditingController _customRestController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    _customRestController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _handleContinue() async {
+    // Resolve final rest seconds
+    final int restSeconds;
+    if (_isCustomSelected) {
+      final parsed = int.tryParse(_customRestController.text.trim());
+      if (parsed == null || parsed < 10 || parsed > 600) {
+        context.showError('Rest time must be between 10 and 600 seconds');
+        return;
+      }
+      restSeconds = parsed;
+    } else {
+      restSeconds = _restOptions[_selectedRestIndex];
+    }
+
+    try {
+      await ref
+          .read(profileProvider.notifier)
+          .updateTrainingRhythm(
+            defaultRestTime: restSeconds,
+            weeklyGoal: _selectedDays,
+          );
+
+      if (mounted) {
+        context.showSuccess('Training rhythm saved!');
+        context.push(AppRoutes.pickSplit); // Next step
+      }
+    } catch (e) {
+      if (mounted) {
+        context.showError('Failed to save: $e');
+      }
+    } finally {}
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -153,8 +203,8 @@ class TimerAndGoalsScreenState extends State<TimerAndGoalsScreen> {
                                     ],
                                   ),
                                   Text(
-                                    _selectedRestIndex == -1
-                                        ? 'Custom'
+                                    _isCustomSelected
+                                        ? '${_customRestController.text.isEmpty ? '--' : _customRestController.text}s'
                                         : '${_restOptions[_selectedRestIndex]}s',
                                     style: TextStyle(
                                       color: context.colors.onSurface,
@@ -178,6 +228,64 @@ class TimerAndGoalsScreenState extends State<TimerAndGoalsScreen> {
                                   _buildCustomChip('Custom'),
                                 ],
                               ),
+
+                              if (_isCustomSelected) ...[
+                                const SizedBox(height: AppSpacing.md),
+                                TextField(
+                                  controller: _customRestController,
+                                  keyboardType: TextInputType.number,
+                                  onChanged: (_) => setState(() {}),
+                                  style: TextStyle(
+                                    color: context.colors.onSurface,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                  cursorColor: context.colors.primary,
+                                  decoration: InputDecoration(
+                                    hintText: 'Enter seconds (10-600)',
+                                    hintStyle: TextStyle(
+                                      color: context.colors.onSurfaceVariant
+                                          .withValues(alpha: 0.5),
+                                    ),
+                                    filled: true,
+                                    fillColor:
+                                        context.colors.surfaceContainerHighest,
+                                    contentPadding: const EdgeInsets.symmetric(
+                                      horizontal: AppSpacing.md,
+                                      vertical: 14,
+                                    ),
+                                    suffixIcon: Padding(
+                                      padding: const EdgeInsets.only(right: 12),
+                                      child: Center(
+                                        widthFactor: 1.0,
+                                        child: Text(
+                                          'sec',
+                                          style: TextStyle(
+                                            color:
+                                                context.colors.onSurfaceVariant,
+                                            fontSize: 14,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    enabledBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(12),
+                                      borderSide: BorderSide(
+                                        color: context.colors.primary
+                                            .withValues(alpha: 0.5),
+                                        width: 1.5,
+                                      ),
+                                    ),
+                                    focusedBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(12),
+                                      borderSide: BorderSide(
+                                        color: context.colors.primary,
+                                        width: 1.5,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ],
                           ),
                         ),
@@ -277,9 +385,7 @@ class TimerAndGoalsScreenState extends State<TimerAndGoalsScreen> {
                         Spacer(),
 
                         RepTrackElevatedButton(
-                          onPressed: () {
-                            context.push(AppRoutes.pickSplit);
-                          },
+                          onPressed: _handleContinue,
                           name: 'Continue',
                         ),
                         const SizedBox(height: 20),
@@ -298,15 +404,20 @@ class TimerAndGoalsScreenState extends State<TimerAndGoalsScreen> {
   Widget _buildRestChip(String label, int index) {
     final isSelected = _selectedRestIndex == index;
     return GestureDetector(
-      onTap: () => setState(() => _selectedRestIndex = index),
+      onTap: () => setState(() {
+        _isCustomSelected = false;
+        _selectedRestIndex = index;
+      }),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
-          color: isSelected ? context.colors.primary : Colors.transparent,
+          color: isSelected && !_isCustomSelected
+              ? context.colors.primary
+              : Colors.transparent,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isSelected
+            color: isSelected && !_isCustomSelected
                 ? Colors.transparent
                 : context.colors.onSurfaceVariant,
             width: 1.5,
@@ -315,11 +426,13 @@ class TimerAndGoalsScreenState extends State<TimerAndGoalsScreen> {
         child: Text(
           label,
           style: TextStyle(
-            color: isSelected
+            color: isSelected && !_isCustomSelected
                 ? context.colors.onPrimary
                 : context.colors.onSurface,
             fontSize: 14,
-            fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+            fontWeight: isSelected && !_isCustomSelected
+                ? FontWeight.w700
+                : FontWeight.w500,
           ),
         ),
       ),
@@ -327,17 +440,20 @@ class TimerAndGoalsScreenState extends State<TimerAndGoalsScreen> {
   }
 
   Widget _buildCustomChip(String label) {
-    final isSelected = _selectedRestIndex == -1;
     return GestureDetector(
-      onTap: () => setState(() => _selectedRestIndex = -1),
+      onTap: () => setState(() {
+        _isCustomSelected = true;
+      }),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
-          color: isSelected ? context.colors.primary : Colors.transparent,
+          color: _isCustomSelected
+              ? context.colors.primary
+              : Colors.transparent,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isSelected
+            color: _isCustomSelected
                 ? Colors.transparent
                 : context.colors.onSurfaceVariant,
             width: 1.5,
@@ -346,11 +462,11 @@ class TimerAndGoalsScreenState extends State<TimerAndGoalsScreen> {
         child: Text(
           label,
           style: TextStyle(
-            color: isSelected
+            color: _isCustomSelected
                 ? context.colors.onPrimary
                 : context.colors.onSurface,
             fontSize: 14,
-            fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+            fontWeight: _isCustomSelected ? FontWeight.w700 : FontWeight.w500,
           ),
         ),
       ),

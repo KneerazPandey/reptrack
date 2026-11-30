@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:reptrack/core/router/app_routes.dart';
@@ -5,16 +8,21 @@ import 'package:reptrack/core/theme/app_colors.dart';
 import 'package:reptrack/core/theme/app_spacing.dart';
 import 'package:reptrack/core/theme/theme_extensions.dart';
 import 'package:reptrack/core/widgets/reptrack_elevated_button.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:reptrack/core/widgets/widgets.dart';
+import 'package:reptrack/features/main/profile_and_settings/presentation/provider/profile_provider.dart';
 
-class ProfileSetupScreen extends StatefulWidget {
+class ProfileSetupScreen extends ConsumerStatefulWidget {
   const ProfileSetupScreen({super.key});
 
   @override
-  State<ProfileSetupScreen> createState() => _ProfileSetupScreenState();
+  ConsumerState<ProfileSetupScreen> createState() => _ProfileSetupScreenState();
 }
 
-class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
+class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
   final TextEditingController _nameController = TextEditingController();
+  File? _imageFile = null;
+  bool _isLoading = false;
 
   @override
   void initState() {
@@ -25,6 +33,48 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
   void dispose() {
     _nameController.dispose();
     super.dispose();
+  }
+
+  Future<void> _pickProfileImage() async {
+    final ImagePicker picker = ImagePicker();
+    final XFile? image = await picker.pickImage(source: ImageSource.gallery);
+
+    if (image != null) {
+      setState(() {
+        _imageFile = File(image.path);
+      });
+    }
+  }
+
+  Future<void> _handleContinue() async {
+    if (_nameController.text.trim().isEmpty) {
+      context.showError("Name is required");
+      return;
+    }
+
+    setState(() {
+      _isLoading = true;
+    });
+
+    try {
+      await ref
+          .read(profileProvider.notifier)
+          .saveProfile(
+            name: _nameController.text.trim(),
+            imagePath: _imageFile?.path,
+          );
+
+      if (mounted) {
+        context.showSuccess('Profile saved!');
+        context.push(AppRoutes.unitsAndBodyweight);
+      }
+    } catch (error) {
+      if (mounted) {
+        context.showError('Error saving profile: $error');
+      }
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
   }
 
   @override
@@ -147,7 +197,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                               Row(
                                 children: [
                                   GestureDetector(
-                                    onTap: () {},
+                                    onTap: _pickProfileImage,
                                     child: Container(
                                       width: 64,
                                       height: 64,
@@ -156,12 +206,23 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                                             .colors
                                             .surfaceContainerHighest,
                                         shape: BoxShape.circle,
+                                        // Show image if picked
+                                        image: _imageFile != null
+                                            ? DecorationImage(
+                                                image: FileImage(_imageFile!),
+                                                fit: BoxFit.cover,
+                                              )
+                                            : null,
                                       ),
-                                      child: Icon(
-                                        Icons.person_outline_rounded,
-                                        color: context.colors.onSurface,
-                                        size: 32,
-                                      ),
+
+                                      // Show Icon if no image
+                                      child: _imageFile == null
+                                          ? Icon(
+                                              Icons.person_outline_rounded,
+                                              color: context.colors.onSurface,
+                                              size: 32,
+                                            )
+                                          : null,
                                     ),
                                   ),
                                   const SizedBox(width: AppSpacing.md),
@@ -256,9 +317,7 @@ class _ProfileSetupScreenState extends State<ProfileSetupScreen> {
                             horizontal: AppSpacing.xl,
                           ),
                           child: RepTrackElevatedButton(
-                            onPressed: () {
-                              context.push(AppRoutes.unitsAndBodyweight);
-                            },
+                            onPressed: _handleContinue,
                             name: 'Continue',
                           ),
                         ),

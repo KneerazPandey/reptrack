@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:reptrack/core/router/app_routes.dart';
@@ -5,31 +6,74 @@ import 'package:reptrack/core/theme/app_colors.dart';
 import 'package:reptrack/core/theme/app_spacing.dart';
 import 'package:reptrack/core/theme/theme_extensions.dart';
 import 'package:reptrack/core/widgets/reptrack_elevated_button.dart';
+import 'package:reptrack/core/widgets/widgets.dart';
+import 'package:reptrack/features/main/profile_and_settings/presentation/provider/profile_provider.dart';
 
-class UnitsAndBodyweightScreen extends StatefulWidget {
+class UnitsAndBodyweightScreen extends ConsumerStatefulWidget {
   const new({super.key});
 
   @override
-  State<UnitsAndBodyweightScreen> createState() =>
+  ConsumerState<UnitsAndBodyweightScreen> createState() =>
       _UnitsAndBodyweightScreenState();
 }
 
-class _UnitsAndBodyweightScreenState extends State<UnitsAndBodyweightScreen> {
+class _UnitsAndBodyweightScreenState
+    extends ConsumerState<UnitsAndBodyweightScreen> {
   // State for Unit Selection (0 = kg, 1 = lbs)
   int _selectedUnitIndex = 0;
   final TextEditingController _weightController = TextEditingController();
+  bool _isLoading = false;
 
   @override
   void initState() {
     super.initState();
 
-    _weightController.text = '78.5';
+    final profile = ref.read(profileProvider);
+    if (profile != null) {
+      _selectedUnitIndex = profile.weightUnit == 'lbs' ? 1 : 0;
+      _weightController.text = profile.bodyweight?.toString() ?? '';
+    }
   }
 
   @override
   void dispose() {
     _weightController.dispose();
     super.dispose();
+  }
+
+  Future<void> _handleContinue() async {
+    setState(() => _isLoading = true);
+
+    try {
+      final unit = _selectedUnitIndex == 0 ? 'kg' : 'lbs';
+      // Parse weight (allow empty input → null)
+      final weightText = _weightController.text.trim();
+
+      if (weightText.isEmpty) {
+        context.showError("Please enter your body weight");
+        return;
+      }
+
+      final parsedWeight = weightText.isEmpty
+          ? null
+          : double.tryParse(weightText);
+
+      // 👇 Save to Hive
+      await ref
+          .read(profileProvider.notifier)
+          .updateUnitsAndBodyweight(weightUnit: unit, bodyweight: parsedWeight);
+
+      if (mounted) {
+        context.showSuccess('Units and body weight saved!');
+        context.push(AppRoutes.timerAndGoals); // Next step
+      }
+    } catch (e) {
+      if (mounted) {
+        context.showError('Error saving: $e');
+      }
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
   }
 
   @override
@@ -285,9 +329,7 @@ class _UnitsAndBodyweightScreenState extends State<UnitsAndBodyweightScreen> {
                         Spacer(),
 
                         RepTrackElevatedButton(
-                          onPressed: () {
-                            context.push(AppRoutes.timerAndGoals);
-                          },
+                          onPressed: _handleContinue,
                           name: 'Continue',
                         ),
                         const SizedBox(height: 20),

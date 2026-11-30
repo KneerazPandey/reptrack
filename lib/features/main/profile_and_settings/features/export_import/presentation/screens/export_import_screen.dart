@@ -1,7 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reptrack/core/theme/app_colors.dart';
 import 'package:reptrack/core/theme/app_spacing.dart';
+import 'package:reptrack/core/theme/theme_extensions.dart';
 
 class ExportImportScreen extends StatelessWidget {
   const ExportImportScreen({super.key});
@@ -9,7 +9,7 @@ class ExportImportScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.darkBackground,
+      backgroundColor: context.theme.scaffoldBackgroundColor,
       body: SafeArea(
         bottom: false,
         child: SingleChildScrollView(
@@ -27,22 +27,22 @@ class ExportImportScreen extends StatelessWidget {
                     child: Container(
                       width: 40,
                       height: 40,
-                      decoration: const BoxDecoration(
-                        color: Color(0xFF1A1A1A),
+                      decoration: BoxDecoration(
+                        color: context.colors.primary,
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(
+                      child: Icon(
                         Icons.arrow_back_ios_new_rounded,
-                        color: AppColors.darkTextPrimary,
+                        color: context.colors.onPrimary,
                         size: 18,
                       ),
                     ),
                   ),
                   const SizedBox(width: AppSpacing.md),
-                  const Text(
+                  Text(
                     'Export and import',
                     style: TextStyle(
-                      color: AppColors.darkTextPrimary,
+                      color: context.colors.onSurface,
                       fontSize: 22,
                       fontWeight: FontWeight.w700,
                       letterSpacing: -0.5,
@@ -54,10 +54,10 @@ class ExportImportScreen extends StatelessWidget {
               const SizedBox(height: AppSpacing.md),
 
               // ---------- Description ----------
-              const Text(
+              Text(
                 'Your data lives only on this phone. Export a backup to keep it safe or move to a new device.',
                 style: TextStyle(
-                  color: AppColors.darkTextSecondary,
+                  color: context.colors.onSurfaceVariant,
                   fontSize: 14,
                   height: 1.5,
                 ),
@@ -69,7 +69,7 @@ class ExportImportScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(AppSpacing.lg),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF1A1A1A),
+                  color: context.colors.surface,
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Column(
@@ -78,20 +78,20 @@ class ExportImportScreen extends StatelessWidget {
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.file_download_outlined,
-                          color: AppColors.primaryDark,
+                          color: context.colors.primary,
                           size: 24,
                         ),
                         const SizedBox(width: AppSpacing.sm),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
-                            children: const [
+                            children: [
                               Text(
                                 'Export',
                                 style: TextStyle(
-                                  color: AppColors.darkTextPrimary,
+                                  color: context.colors.onSurface,
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -100,7 +100,7 @@ class ExportImportScreen extends StatelessWidget {
                               Text(
                                 'Splits, sessions, sets, bodyweight',
                                 style: TextStyle(
-                                  color: AppColors.darkTextSecondary,
+                                  color: context.colors.onSurfaceVariant,
                                   fontSize: 13,
                                 ),
                               ),
@@ -119,22 +119,18 @@ class ExportImportScreen extends StatelessWidget {
                           child: SizedBox(
                             height: 48,
                             child: FilledButton(
-                              onPressed: () {
-                                // TODO: Implement JSON Export
-                                // _exportData(context, format: 'json');
-                              },
+                              onPressed: () {},
                               style: FilledButton.styleFrom(
-                                backgroundColor: AppColors.primaryDark,
+                                backgroundColor: context.colors.primary,
                                 foregroundColor: Colors.black,
                                 shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(
-                                    24,
-                                  ), // Pill shape
+                                  borderRadius: BorderRadius.circular(24),
                                 ),
                               ),
-                              child: const Text(
+                              child: Text(
                                 'JSON backup',
                                 style: TextStyle(
+                                  color: context.colors.onPrimary,
                                   fontSize: 15,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -148,14 +144,11 @@ class ExportImportScreen extends StatelessWidget {
                           child: SizedBox(
                             height: 48,
                             child: OutlinedButton(
-                              onPressed: () {
-                                // TODO: Implement CSV Export
-                                // _exportData(context, format: 'csv');
-                              },
+                              onPressed: () {},
                               style: OutlinedButton.styleFrom(
-                                foregroundColor: AppColors.darkTextPrimary,
-                                side: const BorderSide(
-                                  color: Color(0xFF444444),
+                                foregroundColor: context.colors.onSurface,
+                                side: BorderSide(
+                                  color: context.colors.onSurfaceVariant,
                                   width: 1.5,
                                 ),
                                 shape: RoundedRectangleBorder(
@@ -164,9 +157,10 @@ class ExportImportScreen extends StatelessWidget {
                                   ), // Pill shape
                                 ),
                               ),
-                              child: const Text(
+                              child: Text(
                                 'CSV sets',
                                 style: TextStyle(
+                                  color: context.colors.onSurface,
                                   fontSize: 15,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -186,7 +180,7 @@ class ExportImportScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(AppSpacing.lg),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF1A1A1A),
+                  color: context.colors.surface,
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Column(
@@ -195,20 +189,20 @@ class ExportImportScreen extends StatelessWidget {
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.file_upload_outlined,
-                          color: AppColors.primaryDark, // Light blue in your image, but keeping neon for consistency
+                          color: context.colors.primary,
                           size: 24,
                         ),
                         const SizedBox(width: AppSpacing.sm),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
-                            children: const [
+                            children: [
                               Text(
                                 'Import',
                                 style: TextStyle(
-                                  color: AppColors.darkTextPrimary,
+                                  color: context.colors.onSurface,
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,
                                 ),
@@ -217,7 +211,7 @@ class ExportImportScreen extends StatelessWidget {
                               Text(
                                 'Restore from a RepTrack JSON file',
                                 style: TextStyle(
-                                  color: AppColors.darkTextSecondary,
+                                  color: context.colors.onSurfaceVariant,
                                   fontSize: 13,
                                 ),
                               ),
@@ -233,14 +227,11 @@ class ExportImportScreen extends StatelessWidget {
                       width: double.infinity,
                       height: 48,
                       child: OutlinedButton(
-                        onPressed: () {
-                          // TODO: Implement File Picking & Import
-                          // _pickAndImportFile(context);
-                        },
+                        onPressed: () {},
                         style: OutlinedButton.styleFrom(
-                          foregroundColor: AppColors.darkTextPrimary,
-                          side: const BorderSide(
-                            color: Color(0xFF444444),
+                          foregroundColor: context.colors.onSurface,
+                          side: BorderSide(
+                            color: context.colors.onSurfaceVariant,
                             width: 1.5,
                           ),
                           shape: RoundedRectangleBorder(
@@ -249,9 +240,10 @@ class ExportImportScreen extends StatelessWidget {
                             ), // Pill shape
                           ),
                         ),
-                        child: const Text(
+                        child: Text(
                           'Choose file',
                           style: TextStyle(
+                            color: context.colors.onSurface,
                             fontSize: 15,
                             fontWeight: FontWeight.w600,
                           ),
@@ -268,7 +260,7 @@ class ExportImportScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(AppSpacing.md),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF1A1A1A),
+                  color: context.colors.surface,
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Row(
@@ -284,9 +276,7 @@ class ExportImportScreen extends StatelessWidget {
                       child: Text(
                         'Importing replaces existing data. You will be asked to confirm.',
                         style: TextStyle(
-                          color: AppColors.darkTextPrimary.withValues(
-                            alpha: 0.9,
-                          ),
+                          color: context.colors.onSurfaceVariant,
                           fontSize: 13,
                           height: 1.4,
                           fontWeight: FontWeight.w500,
