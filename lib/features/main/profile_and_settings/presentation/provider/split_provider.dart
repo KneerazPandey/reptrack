@@ -68,6 +68,69 @@ class SplitNotifier extends StateNotifier<List<Split>> {
     state = [];
   }
 
+  Future<void> updateSplit({
+    required String splitId,
+    required String name,
+    required List<SplitDay> days,
+  }) async {
+    final existing = _repository.splitBox.get(splitId);
+    if (existing == null) return;
+
+    final updated = Split(
+      id: existing.id,
+      name: name,
+      days: days,
+      isActive: existing.isActive,
+    );
+    await _repository.saveSplit(updated);
+    state = _repository.splitBox.values.toList();
+  }
+
+  Future<void> setActive(String splitId) async {
+    final target = _repository.splitBox.get(splitId);
+    if (target == null) return;
+    await _repository.saveSplit(
+      Split(
+        id: target.id,
+        name: target.name,
+        days: target.days,
+        isActive: true, // saves as active and deactivates others
+      ),
+    );
+    state = _repository.splitBox.values.toList();
+  }
+
+  Future<void> deleteSplit(String splitId) async {
+    await _repository.splitBox.delete(splitId);
+    state = _repository.splitBox.values.toList();
+  }
+
+  Future<Split> duplicateSplit(String splitId) async {
+    final original = _repository.splitBox.get(splitId);
+    if (original == null) throw Exception('Split not found');
+
+    // Duplicate with new IDs for split + each day
+    final duplicatedDays = original.days
+        .map(
+          (d) => SplitDay(
+            id: const Uuid().v4(),
+            name: d.name,
+            exerciseIds: List<String>.from(d.exerciseIds),
+          ),
+        )
+        .toList();
+
+    final copy = Split(
+      id: const Uuid().v4(),
+      name: '${original.name} (copy)',
+      days: duplicatedDays,
+      isActive: false,
+    );
+    await _repository.saveSplit(copy);
+    state = _repository.splitBox.values.toList();
+    return copy;
+  }
+
   Split? getActive() => _repository.getActiveSplit();
 }
 

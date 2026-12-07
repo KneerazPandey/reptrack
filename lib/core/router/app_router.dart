@@ -1,12 +1,17 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:reptrack/core/router/app_routes.dart';
 import 'package:reptrack/core/theme/theme_extensions.dart';
 import 'package:reptrack/features/main/home/presentation/screens/home_screen.dart';
+import 'package:reptrack/features/main/plan/presentation/screens/split_manager_screen.dart';
 import 'package:reptrack/features/main/presentation/screens/main_shell.dart';
+import 'package:reptrack/features/main/profile_and_settings/domain/models/user_split.dart'
+    as user_split;
 import 'package:reptrack/features/main/profile_and_settings/features/appearance/presentation/screens/appearance_screen.dart';
 import 'package:reptrack/features/main/profile_and_settings/features/export_import/presentation/screens/export_import_screen.dart';
+import 'package:reptrack/features/main/profile_and_settings/presentation/provider/split_provider.dart';
 import 'package:reptrack/features/main/profile_and_settings/presentation/screens/main_profile_and_settings_screen.dart';
 import 'package:reptrack/features/main/splits/presentation/screens/split_editor_screen.dart';
 import 'package:reptrack/features/profile_setup/first_split/presentation/screens/pick_split_screen.dart';
@@ -76,10 +81,21 @@ class AppRouter {
       ),
 
       GoRoute(
-        path: AppRoutes.splitEditor,
+        path: '/split-editor/edit/:id',
         builder: (context, state) {
-          final template = state.extra as Map<String, dynamic>?;
-          return SplitEditorScreen(templateData: template);
+          final splitId = state.pathParameters['id']!;
+          final container = ProviderScope.containerOf(context);
+          final repo = container.read(splitRepositoryProvider);
+          final split = repo.splitBox.get(splitId);
+          return SplitEditorScreen(existingSplit: split);
+        },
+      ),
+
+      GoRoute(
+        path: AppRoutes.splitEditor, // '/split-editor'
+        builder: (context, state) {
+          final split = state.extra as user_split.Split?;
+          return SplitEditorScreen(existingSplit: split);
         },
       ),
 
@@ -111,7 +127,7 @@ class AppRouter {
             routes: [
               GoRoute(
                 path: AppRoutes.plan,
-                builder: (context, state) => const _PlaceholderScreen('Plan'),
+                builder: (context, state) => SplitManagerScreen(),
               ),
             ],
           ),

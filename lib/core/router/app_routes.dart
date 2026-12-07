@@ -1,21 +1,22 @@
 class AppRoutes {
-  static const splash = '/';
-  static const welcome = '/welcome';
-  static const profileSetup = '/profile-setup';
-  static const unitsAndBodyweight = '/units-and-bodyweight';
-  static const timerAndGoals = '/timer-and-goals';
-  static const pickSplit = '/pick-split';
+  static const String splash = '/';
+  static const String welcome = '/welcome';
+  static const String profileSetup = '/profile-setup';
+  static const String unitsAndBodyweight = '/units-and-bodyweight';
+  static const String timerAndGoals = '/timer-and-goals';
+  static const String pickSplit = '/pick-split';
 
-  static const home = '/home';
+  static const String home = '/home';
 
-  static const plan = '/plan';
-  static const history = '/history';
-  static const status = '/status';
+  static const String plan = '/plan';
+  static const String history = '/history';
+  static const String status = '/status';
 
   static const String splitEditor = '/split-editor';
+  static const String splitEditorEdit = '/split-editor/edit';
 
-  static const profile = '/profile';
-  static const profileAndSettings = '/profile-and-settings';
-  static const exportImport = '/export-import';
-  static const appearance = '/appearance';
+  static const String profile = '/profile';
+  static const String profileAndSettings = '/profile-and-settings';
+  static const String exportImport = '/export-import';
+  static const String appearance = '/appearance';
 }
