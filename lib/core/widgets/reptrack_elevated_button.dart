@@ -6,7 +6,7 @@ class RepTrackElevatedButton extends StatelessWidget {
   final VoidCallback onPressed;
   final String name;
 
-  const new({
+  const RepTrackElevatedButton({
     super.key,
     this.height = 56,
     required this.onPressed,

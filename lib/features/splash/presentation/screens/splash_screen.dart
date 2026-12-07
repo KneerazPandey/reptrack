@@ -1,6 +1,11 @@
 import 'package:go_router/go_router.dart';
+import 'package:hive_flutter/adapters.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:reptrack/core/router/app_routes.dart';
+import 'package:reptrack/core/services/bootstrap_service.dart';
+import 'package:reptrack/features/main/profile_and_settings/domain/models/user_profile.dart';
+import 'package:reptrack/features/main/profile_and_settings/domain/models/user_split.dart'
+    as user_split;
 
 import '../widgets/animated_logo.dart';
 
@@ -46,15 +51,28 @@ class _SplashScreenState extends State<SplashScreen>
   Future<void> _boot() async {
     try {
       _textController.forward();
-      // await BootstrapService.instance.initialize();
 
-      // Minimum display time for the splash
-      await Future.delayed(const Duration(milliseconds: 2200));
+      // 1. Wait for Hive to be fully ready
+      await BootstrapService.instance.initialize();
+
+      // 2. Hold the splash for a nice visual effect
+      await Future.delayed(const Duration(milliseconds: 1200));
 
       if (!mounted) return;
-      _phase = _SplashPhase.ready;
-      if (_phase == _SplashPhase.ready) {
-        context.go(AppRoutes.welcome);
+
+      // 3. 👇 THE LOGIC: Check if onboarding is complete
+      final profileBox = Hive.box<UserProfile>('user_profile');
+      final splitBox = Hive.box<user_split.Split>('splits');
+
+      final hasProfile = profileBox.containsKey('current');
+      final hasSplit = splitBox.values.any((s) => s.isActive);
+
+      if (hasProfile && hasSplit) {
+        // User is fully setup -> Go to Home
+        context.go(AppRoutes.home);
+      } else {
+        // First time user -> Go to Onboarding
+        context.go(AppRoutes.welcome); // Or AppRoutes.welcome
       }
     } catch (e, st) {
       debugPrint('[Splash] Bootstrap failed: $e\n$st');

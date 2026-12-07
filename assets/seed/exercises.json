@@ -1,0 +1,386 @@
+[
+    {
+        "id": "ex_bench_press",
+        "name": "Barbell Bench Press",
+        "muscleGroup": "Chest",
+        "equipment": "Barbell"
+    },
+    {
+        "id": "ex_incline_bench",
+        "name": "Incline Barbell Bench Press",
+        "muscleGroup": "Chest",
+        "equipment": "Barbell"
+    },
+    {
+        "id": "ex_decline_bench",
+        "name": "Decline Barbell Bench Press",
+        "muscleGroup": "Chest",
+        "equipment": "Barbell"
+    },
+    {
+        "id": "ex_incline_db_press",
+        "name": "Incline Dumbbell Press",
+        "muscleGroup": "Chest",
+        "equipment": "Dumbbell"
+    },
+    {
+        "id": "ex_flat_db_press",
+        "name": "Flat Dumbbell Press",
+        "muscleGroup": "Chest",
+        "equipment": "Dumbbell"
+    },
+    {
+        "id": "ex_db_fly",
+        "name": "Dumbbell Fly",
+        "muscleGroup": "Chest",
+        "equipment": "Dumbbell"
+    },
+    {
+        "id": "ex_cable_crossover",
+        "name": "Cable Crossover",
+        "muscleGroup": "Chest",
+        "equipment": "Cable"
+    },
+    {
+        "id": "ex_pec_deck",
+        "name": "Pec Deck Machine",
+        "muscleGroup": "Chest",
+        "equipment": "Machine"
+    },
+    {
+        "id": "ex_pushup",
+        "name": "Push-up",
+        "muscleGroup": "Chest",
+        "equipment": "Bodyweight"
+    },
+    {
+        "id": "ex_dips_chest",
+        "name": "Chest Dips",
+        "muscleGroup": "Chest",
+        "equipment": "Bodyweight"
+    },
+    {
+        "id": "ex_deadlift",
+        "name": "Conventional Deadlift",
+        "muscleGroup": "Back",
+        "equipment": "Barbell"
+    },
+    {
+        "id": "ex_barbell_row",
+        "name": "Barbell Bent-Over Row",
+        "muscleGroup": "Back",
+        "equipment": "Barbell"
+    },
+    {
+        "id": "ex_t_bar_row",
+        "name": "T-Bar Row",
+        "muscleGroup": "Back",
+        "equipment": "Barbell"
+    },
+    {
+        "id": "ex_pullup",
+        "name": "Pull-up",
+        "muscleGroup": "Back",
+        "equipment": "Bodyweight"
+    },
+    {
+        "id": "ex_chinup",
+        "name": "Chin-up",
+        "muscleGroup": "Back",
+        "equipment": "Bodyweight"
+    },
+    {
+        "id": "ex_lat_pulldown",
+        "name": "Lat Pulldown",
+        "muscleGroup": "Back",
+        "equipment": "Cable"
+    },
+    {
+        "id": "ex_seated_cable_row",
+        "name": "Seated Cable Row",
+        "muscleGroup": "Back",
+        "equipment": "Cable"
+    },
+    {
+        "id": "ex_one_arm_db_row",
+        "name": "One-Arm Dumbbell Row",
+        "muscleGroup": "Back",
+        "equipment": "Dumbbell"
+    },
+    {
+        "id": "ex_face_pull",
+        "name": "Face Pull",
+        "muscleGroup": "Back",
+        "equipment": "Cable"
+    },
+    {
+        "id": "ex_straight_arm_pulldown",
+        "name": "Straight Arm Pulldown",
+        "muscleGroup": "Back",
+        "equipment": "Cable"
+    },
+    {
+        "id": "ex_squat",
+        "name": "Barbell Back Squat",
+        "muscleGroup": "Legs",
+        "equipment": "Barbell"
+    },
+    {
+        "id": "ex_front_squat",
+        "name": "Barbell Front Squat",
+        "muscleGroup": "Legs",
+        "equipment": "Barbell"
+    },
+    {
+        "id": "ex_rdl",
+        "name": "Romanian Deadlift (RDL)",
+        "muscleGroup": "Legs",
+        "equipment": "Barbell"
+    },
+    {
+        "id": "ex_leg_press",
+        "name": "Leg Press",
+        "muscleGroup": "Legs",
+        "equipment": "Machine"
+    },
+    {
+        "id": "ex_leg_extension",
+        "name": "Leg Extension",
+        "muscleGroup": "Legs",
+        "equipment": "Machine"
+    },
+    {
+        "id": "ex_leg_curl",
+        "name": "Lying Leg Curl",
+        "muscleGroup": "Legs",
+        "equipment": "Machine"
+    },
+    {
+        "id": "ex_bulgarian_split_squat",
+        "name": "Bulgarian Split Squat",
+        "muscleGroup": "Legs",
+        "equipment": "Dumbbell"
+    },
+    {
+        "id": "ex_walking_lunge",
+        "name": "Walking Lunge",
+        "muscleGroup": "Legs",
+        "equipment": "Dumbbell"
+    },
+    {
+        "id": "ex_goblet_squat",
+        "name": "Goblet Squat",
+        "muscleGroup": "Legs",
+        "equipment": "Dumbbell"
+    },
+    {
+        "id": "ex_calf_raise_standing",
+        "name": "Standing Calf Raise",
+        "muscleGroup": "Legs",
+        "equipment": "Machine"
+    },
+    {
+        "id": "ex_calf_raise_seated",
+        "name": "Seated Calf Raise",
+        "muscleGroup": "Legs",
+        "equipment": "Machine"
+    },
+    {
+        "id": "ex_hip_thrust",
+        "name": "Barbell Hip Thrust",
+        "muscleGroup": "Legs",
+        "equipment": "Barbell"
+    },
+    {
+        "id": "ex_ohp",
+        "name": "Overhead Press (OHP)",
+        "muscleGroup": "Shoulders",
+        "equipment": "Barbell"
+    },
+    {
+        "id": "ex_seated_db_press",
+        "name": "Seated Dumbbell Press",
+        "muscleGroup": "Shoulders",
+        "equipment": "Dumbbell"
+    },
+    {
+        "id": "ex_arnold_press",
+        "name": "Arnold Press",
+        "muscleGroup": "Shoulders",
+        "equipment": "Dumbbell"
+    },
+    {
+        "id": "ex_lateral_raise",
+        "name": "Dumbbell Lateral Raise",
+        "muscleGroup": "Shoulders",
+        "equipment": "Dumbbell"
+    },
+    {
+        "id": "ex_cable_lateral_raise",
+        "name": "Cable Lateral Raise",
+        "muscleGroup": "Shoulders",
+        "equipment": "Cable"
+    },
+    {
+        "id": "ex_rear_delt_fly",
+        "name": "Rear Delt Fly",
+        "muscleGroup": "Shoulders",
+        "equipment": "Dumbbell"
+    },
+    {
+        "id": "ex_upright_row",
+        "name": "Barbell Upright Row",
+        "muscleGroup": "Shoulders",
+        "equipment": "Barbell"
+    },
+    {
+        "id": "ex_shrug",
+        "name": "Barbell Shrug",
+        "muscleGroup": "Shoulders",
+        "equipment": "Barbell"
+    },
+    {
+        "id": "ex_bicep_curl",
+        "name": "Barbell Bicep Curl",
+        "muscleGroup": "Arms",
+        "equipment": "Barbell"
+    },
+    {
+        "id": "ex_dumbbell_curl",
+        "name": "Dumbbell Bicep Curl",
+        "muscleGroup": "Arms",
+        "equipment": "Dumbbell"
+    },
+    {
+        "id": "ex_hammer_curl",
+        "name": "Hammer Curl",
+        "muscleGroup": "Arms",
+        "equipment": "Dumbbell"
+    },
+    {
+        "id": "ex_preacher_curl",
+        "name": "Preacher Curl",
+        "muscleGroup": "Arms",
+        "equipment": "Machine"
+    },
+    {
+        "id": "ex_incline_db_curl",
+        "name": "Incline Dumbbell Curl",
+        "muscleGroup": "Arms",
+        "equipment": "Dumbbell"
+    },
+    {
+        "id": "ex_cable_curl",
+        "name": "Cable Bicep Curl",
+        "muscleGroup": "Arms",
+        "equipment": "Cable"
+    },
+    {
+        "id": "ex_skullcrusher",
+        "name": "Skullcrusher",
+        "muscleGroup": "Arms",
+        "equipment": "Barbell"
+    },
+    {
+        "id": "ex_tricep_pushdown",
+        "name": "Cable Tricep Pushdown",
+        "muscleGroup": "Arms",
+        "equipment": "Cable"
+    },
+    {
+        "id": "ex_overhead_tricep_ext",
+        "name": "Overhead Tricep Extension",
+        "muscleGroup": "Arms",
+        "equipment": "Dumbbell"
+    },
+    {
+        "id": "ex_dips_tricep",
+        "name": "Tricep Dips",
+        "muscleGroup": "Arms",
+        "equipment": "Bodyweight"
+    },
+    {
+        "id": "ex_close_grip_bench",
+        "name": "Close-Grip Bench Press",
+        "muscleGroup": "Arms",
+        "equipment": "Barbell"
+    },
+    {
+        "id": "ex_plank",
+        "name": "Plank",
+        "muscleGroup": "Core",
+        "equipment": "Bodyweight"
+    },
+    {
+        "id": "ex_crunch",
+        "name": "Crunch",
+        "muscleGroup": "Core",
+        "equipment": "Bodyweight"
+    },
+    {
+        "id": "ex_hanging_leg_raise",
+        "name": "Hanging Leg Raise",
+        "muscleGroup": "Core",
+        "equipment": "Bodyweight"
+    },
+    {
+        "id": "ex_cable_crunch",
+        "name": "Cable Crunch",
+        "muscleGroup": "Core",
+        "equipment": "Cable"
+    },
+    {
+        "id": "ex_russian_twist",
+        "name": "Russian Twist",
+        "muscleGroup": "Core",
+        "equipment": "Bodyweight"
+    },
+    {
+        "id": "ex_ab_wheel",
+        "name": "Ab Wheel Rollout",
+        "muscleGroup": "Core",
+        "equipment": "Other"
+    },
+    {
+        "id": "ex_mountain_climber",
+        "name": "Mountain Climber",
+        "muscleGroup": "Core",
+        "equipment": "Bodyweight"
+    },
+    {
+        "id": "ex_treadmill_run",
+        "name": "Treadmill Run",
+        "muscleGroup": "Cardio",
+        "equipment": "Machine"
+    },
+    {
+        "id": "ex_stationary_bike",
+        "name": "Stationary Bike",
+        "muscleGroup": "Cardio",
+        "equipment": "Machine"
+    },
+    {
+        "id": "ex_rowing_machine",
+        "name": "Rowing Machine",
+        "muscleGroup": "Cardio",
+        "equipment": "Machine"
+    },
+    {
+        "id": "ex_jump_rope",
+        "name": "Jump Rope",
+        "muscleGroup": "Cardio",
+        "equipment": "Other"
+    },
+    {
+        "id": "ex_stairmaster",
+        "name": "Stairmaster",
+        "muscleGroup": "Cardio",
+        "equipment": "Machine"
+    },
+    {
+        "id": "ex_burpee",
+        "name": "Burpee",
+        "muscleGroup": "Cardio",
+        "equipment": "Bodyweight"
+    }
+]

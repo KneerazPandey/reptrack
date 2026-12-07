@@ -1,7 +1,15 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hive/hive.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:reptrack/core/router/app_routes.dart';
+import 'package:reptrack/core/services/bootstrap_service.dart';
 import 'package:reptrack/core/theme/app_colors.dart';
 import 'package:reptrack/core/theme/app_spacing.dart';
 import 'package:reptrack/core/theme/theme_extensions.dart';
+import 'package:reptrack/features/main/exercises/data/repository/exercise_repository.dart';
+import 'package:reptrack/features/main/profile_and_settings/presentation/provider/profile_provider.dart';
+import 'package:reptrack/features/main/profile_and_settings/presentation/provider/split_provider.dart';
 
 class ResetDataDialog extends StatefulWidget {
   const ResetDataDialog({super.key});
@@ -151,8 +159,36 @@ class _ResetDataDialogState extends State<ResetDataDialog> {
               child: FilledButton(
                 // Only active if the correct word is typed
                 onPressed: _isConfirmed
-                    ? () {
-                        Navigator.pop(context); // Close dialog
+                    ? () async {
+                        try {
+                          await BootstrapService.instance.reset();
+
+                          if (mounted) {
+                            final container = ProviderScope.containerOf(
+                              context,
+                            );
+
+                            // Invalidate BOTTOM-UP (repositories first, then state)
+                            container.invalidate(profileRepositoryProvider);
+                            container.invalidate(profileProvider);
+
+                            container.invalidate(splitRepositoryProvider);
+                            container.invalidate(splitProvider);
+                            container.invalidate(activeSplitProvider);
+
+                            container.invalidate(exerciseRepositoryProvider);
+                          }
+
+                          if (mounted) Navigator.pop(context);
+                          if (mounted) context.go(AppRoutes.welcome);
+                        } catch (e) {
+                          debugPrint('[Reset] Failed: $e');
+                          if (mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text('Failed to reset: $e')),
+                            );
+                          }
+                        }
                       }
                     : null,
                 style: FilledButton.styleFrom(

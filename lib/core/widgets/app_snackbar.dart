@@ -22,19 +22,6 @@ extension AppSnackBar on BuildContext {
         ? Color.alphaBlend(accent.withValues(alpha: 0.15), colors.surface)
         : Color.alphaBlend(accent.withValues(alpha: 0.10), colors.surface);
 
-    // 👇 Compute the top margin to push the snackbar near the top
-    final screenHeight = MediaQuery.of(this).size.height;
-    final topMargin = MediaQuery.of(this).padding.top + 12;
-
-    final margin = position == SnackBarPosition.top
-        ? EdgeInsets.only(
-            top: topMargin,
-            left: 16,
-            right: 16,
-            bottom: screenHeight - 110, // Push up
-          )
-        : const EdgeInsets.all(16);
-
     ScaffoldMessenger.of(this).hideCurrentSnackBar();
     ScaffoldMessenger.of(this).showSnackBar(
       SnackBar(
@@ -42,7 +29,6 @@ extension AppSnackBar on BuildContext {
         behavior: SnackBarBehavior.floating,
         backgroundColor: backgroundColor,
         elevation: 0,
-        margin: margin, // 👈 Position control
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
           side: BorderSide(color: accent.withValues(alpha: 0.4), width: 1),

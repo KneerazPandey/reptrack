@@ -3,6 +3,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:reptrack/core/router/app_routes.dart';
 import 'package:reptrack/core/theme/theme_extensions.dart';
+import 'package:reptrack/features/main/home/presentation/screens/home_screen.dart';
 import 'package:reptrack/features/main/presentation/screens/main_shell.dart';
 import 'package:reptrack/features/main/profile_and_settings/features/appearance/presentation/screens/appearance_screen.dart';
 import 'package:reptrack/features/main/profile_and_settings/features/export_import/presentation/screens/export_import_screen.dart';
@@ -90,7 +91,7 @@ class AppRouter {
               GoRoute(
                 path: AppRoutes.home,
                 builder: (context, state) => Scaffold(
-                  body: Center(child: Text('Home Screen')),
+                  body: HomeScreen(),
                   backgroundColor: context.theme.scaffoldBackgroundColor,
                 ),
               ),

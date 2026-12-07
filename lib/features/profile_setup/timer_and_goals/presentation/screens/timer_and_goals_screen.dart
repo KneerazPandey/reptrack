@@ -8,7 +8,7 @@ import 'package:reptrack/core/widgets/widgets.dart';
 import 'package:reptrack/features/main/profile_and_settings/presentation/provider/profile_provider.dart';
 
 class TimerAndGoalsScreen extends ConsumerStatefulWidget {
-  const new({super.key});
+  const TimerAndGoalsScreen({super.key});
 
   @override
   ConsumerState<TimerAndGoalsScreen> createState() =>
