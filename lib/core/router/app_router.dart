@@ -8,6 +8,7 @@ import 'package:reptrack/features/main/presentation/screens/main_shell.dart';
 import 'package:reptrack/features/main/profile_and_settings/features/appearance/presentation/screens/appearance_screen.dart';
 import 'package:reptrack/features/main/profile_and_settings/features/export_import/presentation/screens/export_import_screen.dart';
 import 'package:reptrack/features/main/profile_and_settings/presentation/screens/main_profile_and_settings_screen.dart';
+import 'package:reptrack/features/main/splits/presentation/screens/split_editor_screen.dart';
 import 'package:reptrack/features/profile_setup/first_split/presentation/screens/pick_split_screen.dart';
 import 'package:reptrack/features/profile_setup/profile/presentation/screens/profile_setup_screen.dart';
 import 'package:reptrack/features/profile_setup/timer_and_goals/presentation/screens/timer_and_goals_screen.dart';
@@ -72,6 +73,14 @@ class AppRouter {
         name: 'Appearance',
         builder: (BuildContext context, GoRouterState state) =>
             AppearanceScreen(),
+      ),
+
+      GoRoute(
+        path: AppRoutes.splitEditor,
+        builder: (context, state) {
+          final template = state.extra as Map<String, dynamic>?;
+          return SplitEditorScreen(templateData: template);
+        },
       ),
 
       // MAIN APP WITH BOTTOM NAVIGATION

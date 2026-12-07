@@ -12,6 +12,8 @@ class AppRoutes {
   static const history = '/history';
   static const status = '/status';
 
+  static const String splitEditor = '/split-editor';
+
   static const profile = '/profile';
   static const profileAndSettings = '/profile-and-settings';
   static const exportImport = '/export-import';

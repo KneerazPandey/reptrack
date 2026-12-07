@@ -170,8 +170,7 @@ class HomeScreen extends ConsumerWidget {
           height: 52,
           child: OutlinedButton(
             onPressed: () {
-              // TODO: Navigate to the Custom Split Builder
-              // context.push(AppRoutes.customSplitBuilder);
+              context.go(AppRoutes.splitEditor);
             },
             style: OutlinedButton.styleFrom(
               foregroundColor: context.colors.onSurface,
