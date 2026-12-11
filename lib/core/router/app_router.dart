@@ -13,6 +13,12 @@ import 'package:reptrack/features/main/profile_and_settings/features/appearance/
 import 'package:reptrack/features/main/profile_and_settings/features/export_import/presentation/screens/export_import_screen.dart';
 import 'package:reptrack/features/main/profile_and_settings/presentation/provider/split_provider.dart';
 import 'package:reptrack/features/main/profile_and_settings/presentation/screens/main_profile_and_settings_screen.dart';
+import 'package:reptrack/features/main/sessions/domain/models/workout_session.dart';
+import 'package:reptrack/features/main/sessions/presentation/providers/session_summary_provider.dart';
+import 'package:reptrack/features/main/sessions/presentation/screens/active_session_screen.dart';
+import 'package:reptrack/features/main/sessions/presentation/screens/pr_celebration_screen.dart';
+import 'package:reptrack/features/main/sessions/presentation/screens/session_preview_screen.dart';
+import 'package:reptrack/features/main/sessions/presentation/screens/session_summary_screen.dart';
 import 'package:reptrack/features/main/splits/presentation/screens/split_editor_screen.dart';
 import 'package:reptrack/features/profile_setup/first_split/presentation/screens/pick_split_screen.dart';
 import 'package:reptrack/features/profile_setup/profile/presentation/screens/profile_setup_screen.dart';
@@ -96,6 +102,35 @@ class AppRouter {
         builder: (context, state) {
           final split = state.extra as user_split.Split?;
           return SplitEditorScreen(existingSplit: split);
+        },
+      ),
+
+      GoRoute(
+        path: AppRoutes.sessionPreview,
+        builder: (context, state) => const SessionPreviewScreen(),
+      ),
+
+      GoRoute(
+        path: AppRoutes.activeSession,
+        builder: (context, state) => const ActiveSessionScreen(),
+      ),
+
+      GoRoute(
+        path: AppRoutes.sessionSummary,
+        builder: (context, state) {
+          final session = state.extra as WorkoutSession?;
+          if (session == null) {
+            return const Scaffold(body: Center(child: Text('No session')));
+          }
+          return SessionSummaryScreen(session: session);
+        },
+      ),
+
+      GoRoute(
+        path: AppRoutes.prCelebration,
+        builder: (context, state) {
+          final summary = state.extra as SessionSummary?;
+          return PrCelebrationScreen(summary: summary!);
         },
       ),
 

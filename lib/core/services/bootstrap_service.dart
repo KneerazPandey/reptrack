@@ -7,6 +7,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:reptrack/features/main/exercises/domain/models/exercise.dart';
 import 'package:reptrack/features/main/profile_and_settings/domain/models/user_profile.dart';
 import 'package:reptrack/features/main/profile_and_settings/domain/models/user_split.dart';
+import 'package:reptrack/features/main/sessions/domain/models/workout_session.dart';
 
 class BootstrapService {
   BootstrapService._();
@@ -25,7 +26,8 @@ class BootstrapService {
       Hive.openBox<UserProfile>('user_profile'),
       Hive.openBox<Split>('splits'),
       Hive.openBox<Exercise>('exercises'),
-      Hive.openBox('sessions'),
+      Hive.openBox<WorkoutSession>('sessions'),
+      Hive.openBox<WorkoutSession>('active_session'),
       Hive.openBox('bodyweights'),
       Hive.openBox('settings'),
     ]);
