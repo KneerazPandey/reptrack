@@ -1,21 +1,24 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:reptrack/core/router/app_routes.dart';
 import 'package:reptrack/core/theme/app_colors.dart';
 import 'package:reptrack/core/theme/app_spacing.dart';
 import 'package:reptrack/core/theme/theme_extensions.dart';
+import 'package:reptrack/core/widgets/app_snackbar.dart';
+import 'package:reptrack/features/main/profile_and_settings/presentation/provider/profile_provider.dart';
 import 'package:reptrack/features/main/profile_and_settings/presentation/widgets/reset_data_dialog.dart';
+import 'package:reptrack/features/main/profile_and_settings/presentation/widgets/units_selector_sheet.dart';
 
-class ProfileScreen extends StatefulWidget {
+class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
 
   @override
-  State<ProfileScreen> createState() => _ProfileScreenState();
+  ConsumerState<ProfileScreen> createState() => _ProfileScreenState();
 }
 
-class _ProfileScreenState extends State<ProfileScreen> {
+class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   bool _dailyReminderEnabled = true;
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -127,8 +130,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   children: [
                     _buildSettingsRow(
                       title: 'Units',
-                      onTap: () {},
-                      trailingText: 'kg',
+                      onTap: () => showUnitsSelector(context),
+                      trailingText:
+                          ref.watch(profileProvider)?.weightUnit ?? 'kg',
                     ),
                     _buildDivider(),
 
@@ -187,7 +191,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ),
                     _buildDivider(),
 
-                    _buildSettingsRow(title: 'Bodyweight log', onTap: () {}),
+                    _buildSettingsRow(
+                      title: 'Bodyweight log',
+                      onTap: () => context.push(AppRoutes.bodyweight),
+                    ),
                   ],
                 ),
               ),

@@ -4,11 +4,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:reptrack/core/router/app_routes.dart';
 import 'package:reptrack/core/theme/app_spacing.dart';
 import 'package:reptrack/core/theme/theme_extensions.dart';
+import 'package:reptrack/core/utils/unit_formatter.dart';
 import 'package:reptrack/features/main/exercises/data/repository/exercise_repository.dart';
 import 'package:reptrack/features/main/profile_and_settings/presentation/provider/profile_provider.dart';
 import 'package:reptrack/features/main/profile_and_settings/presentation/provider/split_provider.dart';
 import 'package:reptrack/features/main/sessions/presentation/providers/active_session_provider.dart';
 import 'package:reptrack/features/main/sessions/presentation/providers/next_workout_provider.dart';
+import 'package:reptrack/features/main/stats/presentation/providers/stats_provider.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -18,6 +20,7 @@ class HomeScreen extends ConsumerWidget {
     final profile = ref.watch(profileProvider);
     final activeSplit = ref.watch(activeSplitProvider);
     final nextInfo = ref.watch(nextWorkoutProvider);
+    final streak = ref.watch(overallStatsProvider).streak;
 
     final now = DateTime.now();
     final months = [
@@ -77,37 +80,39 @@ class HomeScreen extends ConsumerWidget {
                       ),
                     ],
                   ),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 6,
-                    ),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF2A1A00),
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(
-                        color: const Color(0xFFF59E0B).withValues(alpha: 0.3),
+                  // Replace the hardcoded streak badge with this:
+                  if (streak > 0)
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF2A1A00),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(
+                          color: const Color(0xFFF59E0B).withValues(alpha: 0.3),
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.local_fire_department_rounded,
+                            color: Color(0xFFF59E0B),
+                            size: 16,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            '$streak-day streak', // e.g., "5-day streak" or "1-day streak"
+                            style: const TextStyle(
+                              color: Color(0xFFF59E0B),
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    child: Row(
-                      children: const [
-                        Icon(
-                          Icons.local_fire_department_rounded,
-                          color: Color(0xFFF59E0B),
-                          size: 16,
-                        ),
-                        SizedBox(width: 4),
-                        Text(
-                          '3-day streak',
-                          style: TextStyle(
-                            color: Color(0xFFF59E0B),
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
                 ],
               ),
 
@@ -119,7 +124,7 @@ class HomeScreen extends ConsumerWidget {
               else if (ref.watch(hasActiveSessionProvider))
                 _buildResumeSessionState(context, ref)
               else if (nextInfo.isDoneToday)
-                _buildDoneTodayState(context, nextInfo)
+                _buildDoneTodayState(context, nextInfo, ref)
               else if (nextInfo.hasMissedDay) // 👈 NEW
                 _buildMultipleOptionsState(context, ref, activeSplit, nextInfo)
               else
@@ -191,7 +196,7 @@ class HomeScreen extends ConsumerWidget {
               _statItem(context, '${session.totalSetCount}', 'Sets'),
               _statItem(
                 context,
-                '${session.totalVolume.toStringAsFixed(0)} kg',
+                ref.displayVolume(session.totalVolume),
                 'Volume',
               ),
             ],
@@ -550,7 +555,11 @@ class HomeScreen extends ConsumerWidget {
   // ==========================================
   // DONE TODAY
   // ==========================================
-  Widget _buildDoneTodayState(BuildContext context, NextWorkoutInfo info) {
+  Widget _buildDoneTodayState(
+    BuildContext context,
+    NextWorkoutInfo info,
+    WidgetRef ref,
+  ) {
     final lastSession = info.lastSession!;
     final minutes = lastSession.duration?.inMinutes ?? 0;
 
@@ -604,7 +613,7 @@ class HomeScreen extends ConsumerWidget {
               _statItem(context, '${lastSession.totalSetCount}', 'Sets'),
               _statItem(
                 context,
-                '${lastSession.totalVolume.toStringAsFixed(0)} kg',
+                ref.displayVolume(lastSession.totalVolume),
                 'Volume',
               ),
             ],

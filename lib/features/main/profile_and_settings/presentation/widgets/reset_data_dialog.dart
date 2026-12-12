@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hive/hive.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:reptrack/core/provider/theme_notifier.dart';
 import 'package:reptrack/core/router/app_routes.dart';
 import 'package:reptrack/core/services/bootstrap_service.dart';
 import 'package:reptrack/core/theme/app_colors.dart';
@@ -10,6 +11,11 @@ import 'package:reptrack/core/theme/theme_extensions.dart';
 import 'package:reptrack/features/main/exercises/data/repository/exercise_repository.dart';
 import 'package:reptrack/features/main/profile_and_settings/presentation/provider/profile_provider.dart';
 import 'package:reptrack/features/main/profile_and_settings/presentation/provider/split_provider.dart';
+import 'package:reptrack/features/main/sessions/presentation/providers/active_session_provider.dart';
+import 'package:reptrack/features/main/sessions/presentation/providers/next_workout_provider.dart';
+import 'package:reptrack/features/main/sessions/presentation/providers/session_provider.dart';
+import 'package:reptrack/features/main/sessions/presentation/providers/session_summary_provider.dart';
+import 'package:reptrack/features/main/stats/presentation/providers/stats_provider.dart';
 
 class ResetDataDialog extends StatefulWidget {
   const ResetDataDialog({super.key});
@@ -161,22 +167,51 @@ class _ResetDataDialogState extends State<ResetDataDialog> {
                 onPressed: _isConfirmed
                     ? () async {
                         try {
+                          // 1. Wipe Hive and re-init
                           await BootstrapService.instance.reset();
 
                           if (mounted) {
+                            // 2. Invalidate ALL Hive-backed providers
                             final container = ProviderScope.containerOf(
                               context,
                             );
 
-                            // Invalidate BOTTOM-UP (repositories first, then state)
+                            // Profile
                             container.invalidate(profileRepositoryProvider);
                             container.invalidate(profileProvider);
 
+                            // Splits
                             container.invalidate(splitRepositoryProvider);
                             container.invalidate(splitProvider);
                             container.invalidate(activeSplitProvider);
 
+                            // Exercises
                             container.invalidate(exerciseRepositoryProvider);
+                            container.invalidate(
+                              allExercisesProvider,
+                            ); // or exerciseProvider
+
+                            // Sessions
+                            container.invalidate(sessionRepositoryProvider);
+                            container.invalidate(sessionProvider);
+                            container.invalidate(nextWorkoutProvider);
+                            container.invalidate(activeSessionProvider);
+                            container.invalidate(hasActiveSessionProvider);
+
+                            // Stats
+                            container.invalidate(overallStatsProvider);
+                            container.invalidate(
+                              sessionSummaryProvider,
+                            ); // if it holds state
+
+                            // Settings/Theme (already handled by reset, but be thorough)
+                            container.invalidate(themeProvider);
+
+                            // Reset transient state
+                            container.read(selectedDayProvider.notifier).state =
+                                null;
+                            container.read(statsRangeProvider.notifier).state =
+                                StatsTimeRange.week;
                           }
 
                           if (mounted) Navigator.pop(context);

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:reptrack/core/router/app_routes.dart';
 import 'package:reptrack/core/theme/app_spacing.dart';
 import 'package:reptrack/core/theme/theme_extensions.dart';
+import 'package:reptrack/core/utils/unit_formatter.dart';
 import 'package:reptrack/core/widgets/app_snackbar.dart';
 import 'package:reptrack/features/main/sessions/domain/models/workout_session.dart';
 import 'package:reptrack/features/main/sessions/presentation/providers/active_session_provider.dart';
@@ -145,7 +146,7 @@ class _ActiveSessionScreenState extends ConsumerState<ActiveSessionScreen> {
               ),
             ),
             Text(
-              '${session.totalVolume.toStringAsFixed(0)} kg',
+              ref.displayVolume(session.totalVolume),
               style: TextStyle(
                 color: context.colors.primary,
                 fontSize: 16,
@@ -315,7 +316,7 @@ class _ActiveSessionScreenState extends ConsumerState<ActiveSessionScreen> {
                 child: Row(
                   children: [
                     _colHeader('SET', flex: 1),
-                    _colHeader('KG', flex: 2),
+                    _colHeader(ref.weightUnit, flex: 2),
                     _colHeader('REPS', flex: 2),
                     _colHeader('TYPE', flex: 2),
                     _colHeader('✓', flex: 1),
@@ -349,12 +350,7 @@ class _ActiveSessionScreenState extends ConsumerState<ActiveSessionScreen> {
                     child: Row(
                       children: [
                         _cellText('${index + 1}', flex: 1),
-                        _cellText(
-                          set.weight
-                              .toStringAsFixed(1)
-                              .replaceFirst(RegExp(r'\.?0+$'), ''),
-                          flex: 2,
-                        ),
+                        _cellText(ref.displayWeightNumber(set.weight), flex: 2),
                         _cellText('${set.fullReps}', flex: 2),
                         Expanded(
                           flex: 2,

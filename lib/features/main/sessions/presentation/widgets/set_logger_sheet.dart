@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:reptrack/core/theme/app_spacing.dart';
 import 'package:reptrack/core/theme/theme_extensions.dart';
+import 'package:reptrack/core/utils/unit_formatter.dart';
 import 'package:reptrack/features/main/profile_and_settings/presentation/provider/profile_provider.dart';
 import 'package:reptrack/features/main/sessions/domain/models/workout_session.dart';
 import 'package:reptrack/features/main/sessions/presentation/providers/active_session_provider.dart';
@@ -106,7 +107,9 @@ class _SetLoggerSheetState extends ConsumerState<SetLoggerSheet> {
           // Show an error snackbar or just clamp it
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text('Drop sets cannot exceed $_maxDropWeight kg'),
+              content: Text(
+                'Drop sets cannot exceed $_maxDropWeight ${ref.weightUnit}',
+              ),
               backgroundColor: Colors.red,
             ),
           );
@@ -269,9 +272,7 @@ class _SetLoggerSheetState extends ConsumerState<SetLoggerSheet> {
                             child: Column(
                               children: [
                                 Text(
-                                  _weight
-                                      .toStringAsFixed(2)
-                                      .replaceFirst(RegExp(r'\.?0+$'), ''),
+                                  ref.displayWeightNumber(_weight),
                                   style: TextStyle(
                                     color: widget.isDropSet
                                         ? context.colors.primary

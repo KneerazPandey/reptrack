@@ -1,7 +1,9 @@
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:reptrack/core/theme/app_spacing.dart';
 import 'package:reptrack/core/theme/theme_extensions.dart';
+import 'package:reptrack/core/utils/unit_formatter.dart';
 
 Future<double?> showEditWeightDialog(
   BuildContext context, {
@@ -13,15 +15,15 @@ Future<double?> showEditWeightDialog(
   );
 }
 
-class _EditWeightDialog extends StatefulWidget {
+class _EditWeightDialog extends ConsumerStatefulWidget {
   final double currentWeight;
   const _EditWeightDialog({required this.currentWeight});
 
   @override
-  State<_EditWeightDialog> createState() => _EditWeightDialogState();
+  ConsumerState<_EditWeightDialog> createState() => _EditWeightDialogState();
 }
 
-class _EditWeightDialogState extends State<_EditWeightDialog> {
+class _EditWeightDialogState extends ConsumerState<_EditWeightDialog> {
   late final TextEditingController _controller;
   final FocusNode _focus = FocusNode();
   bool _canSave = true;
@@ -30,7 +32,7 @@ class _EditWeightDialogState extends State<_EditWeightDialog> {
   void initState() {
     super.initState();
     _controller = TextEditingController(
-      text: widget.currentWeight.toStringAsFixed(1),
+      text: ref.displayWeightNumber(widget.currentWeight),
     );
     _controller.selection = TextSelection(
       baseOffset: 0,
@@ -55,7 +57,8 @@ class _EditWeightDialogState extends State<_EditWeightDialog> {
   void _submit() {
     final val = double.tryParse(_controller.text.trim());
     if (val == null || val < 0 || val > 999) return;
-    Navigator.pop(context, val);
+    final kgValue = ref.isImperial ? val / 2.20462 : val;
+    Navigator.pop(context, kgValue);
   }
 
   @override
@@ -81,7 +84,7 @@ class _EditWeightDialogState extends State<_EditWeightDialog> {
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'Type any value like 17.15 kg',
+              'Type any value like ${ref.displayWeightNumber(17.15)} ${ref.weightUnit}',
               style: TextStyle(
                 color: context.colors.onSurfaceVariant,
                 fontSize: 13,
@@ -114,7 +117,7 @@ class _EditWeightDialogState extends State<_EditWeightDialog> {
                 filled: true,
                 fillColor: context.colors.surfaceContainerHighest,
                 contentPadding: const EdgeInsets.symmetric(vertical: 20),
-                suffixText: 'kg',
+                suffixText: ref.weightUnit,
                 suffixStyle: TextStyle(
                   color: context.colors.onSurfaceVariant,
                   fontSize: 16,

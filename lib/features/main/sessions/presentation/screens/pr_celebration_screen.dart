@@ -1,17 +1,19 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:reptrack/core/router/app_routes.dart';
 import 'package:reptrack/core/theme/app_spacing.dart';
 import 'package:reptrack/core/theme/theme_extensions.dart';
+import 'package:reptrack/core/utils/unit_formatter.dart';
 import 'package:reptrack/features/main/sessions/presentation/providers/session_summary_provider.dart';
 
-class PrCelebrationScreen extends StatelessWidget {
+class PrCelebrationScreen extends ConsumerWidget {
   final SessionSummary summary;
 
   const PrCelebrationScreen({super.key, required this.summary});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final pr = summary.newPRs.first; // Show the first/biggest PR
     return Scaffold(
       backgroundColor: context.theme.scaffoldBackgroundColor,
@@ -60,7 +62,7 @@ class PrCelebrationScreen extends StatelessWidget {
                 textBaseline: TextBaseline.alphabetic,
                 children: [
                   Text(
-                    '${pr.weight.toStringAsFixed(1)} kg',
+                    ref.displayWeight(pr.weight),
                     style: TextStyle(
                       color: context.colors.onSurface,
                       fontSize: 48,
@@ -81,7 +83,7 @@ class PrCelebrationScreen extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                'Estimated 1RM: ${pr.estimated1RM.toStringAsFixed(1)} kg',
+                'Estimated 1RM: ${ref.displayWeight(pr.estimated1RM)}',
                 style: TextStyle(
                   color: context.colors.onSurfaceVariant,
                   fontSize: 14,
@@ -110,7 +112,7 @@ class PrCelebrationScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          '${pr.previousWeight.toStringAsFixed(1)} kg × ${pr.previousReps}',
+                          '${ref.displayWeightNumber(pr.previousWeight)} × ${pr.previousReps}',
                           style: TextStyle(
                             color: context.colors.onSurface,
                             fontWeight: FontWeight.w700,
@@ -134,7 +136,7 @@ class PrCelebrationScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          '+${pr.improvement.toStringAsFixed(1)} kg',
+                          '+${ref.displayWeightNumber(pr.improvement)} ${ref.weightUnit}',
                           style: TextStyle(
                             color: context.colors.primary,
                             fontWeight: FontWeight.w800,

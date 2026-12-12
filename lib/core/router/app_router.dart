@@ -21,6 +21,9 @@ import 'package:reptrack/features/main/sessions/presentation/screens/pr_celebrat
 import 'package:reptrack/features/main/sessions/presentation/screens/session_preview_screen.dart';
 import 'package:reptrack/features/main/sessions/presentation/screens/session_summary_screen.dart';
 import 'package:reptrack/features/main/splits/presentation/screens/split_editor_screen.dart';
+import 'package:reptrack/features/main/stats/presentation/screens/bodyweight_screen.dart';
+import 'package:reptrack/features/main/stats/presentation/screens/exercise_progress_screen.dart';
+import 'package:reptrack/features/main/stats/presentation/screens/stats_screen.dart';
 import 'package:reptrack/features/profile_setup/first_split/presentation/screens/pick_split_screen.dart';
 import 'package:reptrack/features/profile_setup/profile/presentation/screens/profile_setup_screen.dart';
 import 'package:reptrack/features/profile_setup/timer_and_goals/presentation/screens/timer_and_goals_screen.dart';
@@ -135,6 +138,21 @@ class AppRouter {
         },
       ),
 
+      GoRoute(
+        path: AppRoutes.exerciseProgress,
+        builder: (context, state) {
+          final args = state.extra as Map<String, String>;
+          return ExerciseProgressScreen(
+            exerciseId: args['id']!,
+            exerciseName: args['name']!,
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.bodyweight,
+        builder: (context, state) => const BodyweightScreen(),
+      ),
+
       // MAIN APP WITH BOTTOM NAVIGATION
       StatefulShellRoute.indexedStack(
         builder:
@@ -181,7 +199,7 @@ class AppRouter {
             routes: [
               GoRoute(
                 path: AppRoutes.status,
-                builder: (context, state) => const _PlaceholderScreen('Status'),
+                builder: (context, state) => StatsScreen(),
               ),
             ],
           ),

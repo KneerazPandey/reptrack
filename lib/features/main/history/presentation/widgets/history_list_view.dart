@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:reptrack/core/theme/app_spacing.dart';
 import 'package:reptrack/core/theme/theme_extensions.dart';
+import 'package:reptrack/core/utils/unit_formatter.dart';
 import 'package:reptrack/features/main/sessions/domain/models/workout_session.dart';
 import 'package:reptrack/features/main/sessions/presentation/providers/session_provider.dart';
 import 'package:reptrack/features/main/sessions/presentation/providers/session_summary_provider.dart';
@@ -178,7 +179,7 @@ class HistoryListView extends ConsumerWidget {
             children: [
               _statItem(
                 context,
-                '${session.totalVolume.toStringAsFixed(0)} kg',
+                ref.displayVolume(session.totalVolume),
                 'Volume',
               ),
               const SizedBox(width: AppSpacing.lg),

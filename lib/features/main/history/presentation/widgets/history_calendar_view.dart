@@ -3,6 +3,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:reptrack/core/theme/app_spacing.dart';
 import 'package:reptrack/core/theme/theme_extensions.dart';
+import 'package:reptrack/core/utils/unit_formatter.dart';
 import 'package:reptrack/features/main/sessions/presentation/providers/session_provider.dart';
 
 class HistoryCalendarView extends ConsumerStatefulWidget {
@@ -271,7 +272,7 @@ class _HistoryCalendarViewState extends ConsumerState<HistoryCalendarView> {
               ),
               const SizedBox(height: 4),
               Text(
-                '$durationStr · ${session.totalVolume.toStringAsFixed(0)} kg · ${session.totalSetCount} sets',
+                '$durationStr · ${ref.displayVolume(session.totalVolume)} · ${session.totalSetCount} sets',
                 style: TextStyle(
                   color: context.colors.onSurfaceVariant,
                   fontSize: 12,

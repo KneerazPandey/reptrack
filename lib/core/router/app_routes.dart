@@ -10,7 +10,10 @@ class AppRoutes {
 
   static const String plan = '/plan';
   static const String history = '/history';
+
   static const String status = '/status';
+  static const String exerciseProgress = '/exercise-progress';
+  static const String bodyweight = '/bodyweight';
 
   static const String splitEditor = '/split-editor';
   static const String splitEditorEdit = '/split-editor/edit';

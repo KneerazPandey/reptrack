@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reptrack/core/router/app_router.dart';
 import 'package:reptrack/core/router/app_routes.dart';
 import 'package:reptrack/core/theme/app_spacing.dart';
 import 'package:reptrack/core/theme/theme_extensions.dart';
+import 'package:reptrack/core/utils/unit_formatter.dart';
 import 'package:reptrack/features/main/sessions/domain/models/workout_session.dart';
 import 'package:reptrack/features/main/sessions/presentation/providers/session_summary_provider.dart';
 
@@ -91,7 +91,7 @@ class SessionSummaryScreen extends ConsumerWidget {
                     _statItem(context, '${session.totalSetCount}', 'Sets'),
                     _statItem(
                       context,
-                      '${session.totalVolume.toStringAsFixed(0)} kg',
+                      ref.displayVolume(session.totalVolume),
                       'Volume',
                     ),
                   ],
@@ -161,7 +161,7 @@ class SessionSummaryScreen extends ConsumerWidget {
               const SizedBox(height: AppSpacing.sm),
               ...session.exercises
                   .where((e) => e.sets.isNotEmpty)
-                  .map((e) => _buildExerciseBreakdown(context, e)),
+                  .map((e) => _buildExerciseBreakdown(context, e, ref)),
 
               const SizedBox(height: 120),
             ],
@@ -286,6 +286,7 @@ class SessionSummaryScreen extends ConsumerWidget {
   Widget _buildExerciseBreakdown(
     BuildContext context,
     SessionExercise exercise,
+    WidgetRef ref,
   ) {
     return Container(
       margin: const EdgeInsets.only(bottom: AppSpacing.sm),
@@ -323,7 +324,7 @@ class SessionSummaryScreen extends ConsumerWidget {
             exercise.sets
                 .map(
                   (s) =>
-                      '${s.weight.toStringAsFixed(1).replaceFirst(RegExp(r'\.?0+$'), '')}×${s.fullReps}${s.partialReps > 0 ? '+${s.partialReps}p' : ''}',
+                      '${ref.displayWeightNumber(s.weight)}×${s.fullReps}${s.partialReps > 0 ? '+${s.partialReps}p' : ''}',
                 )
                 .join(' · '),
             style: TextStyle(
