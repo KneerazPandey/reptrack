@@ -4,6 +4,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:reptrack/core/router/app_routes.dart';
 import 'package:reptrack/core/theme/theme_extensions.dart';
+import 'package:reptrack/features/main/history/presentation/screens/history_screen.dart';
 import 'package:reptrack/features/main/home/presentation/screens/home_screen.dart';
 import 'package:reptrack/features/main/plan/presentation/screens/split_manager_screen.dart';
 import 'package:reptrack/features/main/presentation/screens/main_shell.dart';
@@ -171,8 +172,7 @@ class AppRouter {
             routes: [
               GoRoute(
                 path: AppRoutes.history,
-                builder: (context, state) =>
-                    const _PlaceholderScreen('History'),
+                builder: (context, state) => HistoryScreen(),
               ),
             ],
           ),
